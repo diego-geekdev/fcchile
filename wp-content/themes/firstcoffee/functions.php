@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FCT_VERSION', '2.0.0' );
+define( 'FCT_VERSION', '2.1.0' );
 
 add_action(
 	'after_setup_theme',
@@ -54,6 +54,36 @@ function fct_menu() {
 		if ( $pg && 'publish' === $pg->post_status ) {
 			$activo = is_page( $pg->ID ) || ( is_page() && in_array( $pg->ID, get_post_ancestors( get_queried_object_id() ), true ) );
 			$out[]  = array( get_permalink( $pg ), $texto, $activo );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Página anterior y siguiente en el recorrido del sitio:
+ * La empresa → Ficha → Manual → Servicio → Brochures → Calle → Eventos → Negocios.
+ *
+ * @return array{prev: array|null, next: array|null} cada uno [url, título]
+ */
+function fct_paginas_vecinas( $id ) {
+	$orden = array( 'la-empresa', 'ficha', 'manual', 'servicio', 'brochures', 'brochures/calle', 'brochures/eventos', 'brochures/negocios' );
+	$lista = array();
+	foreach ( $orden as $slug ) {
+		$pg = get_page_by_path( $slug );
+		if ( $pg && 'publish' === $pg->post_status ) {
+			$lista[] = $pg;
+		}
+	}
+	$out = array( 'prev' => null, 'next' => null );
+	foreach ( $lista as $i => $pg ) {
+		if ( (int) $pg->ID !== (int) $id ) {
+			continue;
+		}
+		if ( $i > 0 ) {
+			$out['prev'] = array( get_permalink( $lista[ $i - 1 ] ), get_the_title( $lista[ $i - 1 ] ) );
+		}
+		if ( $i < count( $lista ) - 1 ) {
+			$out['next'] = array( get_permalink( $lista[ $i + 1 ] ), get_the_title( $lista[ $i + 1 ] ) );
 		}
 	}
 	return $out;
@@ -145,7 +175,10 @@ add_action(
 		wp_enqueue_style( 'fc-main', $uri . '/assets/css/main.css', array( 'fc-inter' ), filemtime( $dir . '/assets/css/main.css' ) );
 
 		if ( ! is_front_page() ) {
-			return; // Las demás páginas usan solo los estilos.
+			// Páginas internas: scroll suave y movimiento propio (índice, apariciones, cifras, barras).
+			wp_enqueue_script( 'lenis', $uri . '/assets/js/lenis.min.js', array(), '1.1.13', true );
+			wp_enqueue_script( 'fc-pagina', $uri . '/assets/js/pagina.js', array( 'lenis' ), filemtime( $dir . '/assets/js/pagina.js' ), true );
+			return;
 		}
 
 		wp_enqueue_script( 'lenis', $uri . '/assets/js/lenis.min.js', array(), '1.1.13', true );
