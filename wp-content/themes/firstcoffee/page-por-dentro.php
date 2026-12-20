@@ -1,6 +1,7 @@
 <?php
 /**
  * Página «Por dentro» (slug por-dentro): el equipo pieza por pieza con fotos reales.
+ * Cuelga de la sección «El equipo» del inicio (no va en el menú): se entra desde el botón de esa sección.
  * WordPress usa esta plantilla sola para la página con slug «por-dentro».
  * Fotos en assets/img/equipo/. Textos de las piezas: en $fc_piezas, más abajo.
  * Galería ampliable y movimiento: assets/js/pagina.js.
@@ -87,7 +88,8 @@ $fc_img = function ( $nombre ) {
 	<?php
 	while ( have_posts() ) :
 		the_post();
-		$fc_vecinas = fct_paginas_vecinas( get_the_ID() );
+		$fc_equipo  = home_url( '/#kit' );
+		$fc_ficha   = get_page_by_path( 'ficha' );
 		$fc_wa      = fct_whatsapp( 'Hola, quiero ver el equipo First Coffee' );
 		$fc_bajada  = has_excerpt() ? get_the_excerpt() : 'Todo lo que llevas a la espalda, pieza por pieza. Son fotos reales del equipo, para que sepas exactamente qué recibes.';
 		?>
@@ -95,7 +97,7 @@ $fc_img = function ( $nombre ) {
 			<header class="pagina-head">
 				<div class="pagina-deco" aria-hidden="true"><span class="lanes l1"></span><span class="lanes l2"></span></div>
 				<div class="wrap pagina-head-in">
-					<span class="eyebrow">El equipo</span>
+					<span class="eyebrow pd-ruta"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">Inicio</a> <i aria-hidden="true">/</i> <a href="<?php echo esc_url( $fc_equipo ); ?>">El equipo</a></span>
 					<h1 aria-label="<?php echo esc_attr( get_the_title() ); ?>">
 						<?php
 						foreach ( preg_split( '/\s+/u', trim( get_the_title() ) ) as $fc_i => $fc_p ) {
@@ -162,16 +164,12 @@ $fc_img = function ( $nombre ) {
 				</div>
 			</div>
 
-			<?php if ( $fc_vecinas['prev'] || $fc_vecinas['next'] ) : ?>
-				<nav class="pagina-sig wrap" aria-label="Otras páginas">
-					<?php if ( $fc_vecinas['prev'] ) : ?>
-						<a class="sig-prev" href="<?php echo esc_url( $fc_vecinas['prev'][0] ); ?>"><span>← Anterior</span><b><?php echo esc_html( $fc_vecinas['prev'][1] ); ?></b></a>
-					<?php else : ?><span></span><?php endif; ?>
-					<?php if ( $fc_vecinas['next'] ) : ?>
-						<a class="sig-next" href="<?php echo esc_url( $fc_vecinas['next'][0] ); ?>"><span>Siguiente →</span><b><?php echo esc_html( $fc_vecinas['next'][1] ); ?></b></a>
-					<?php endif; ?>
-				</nav>
-			<?php endif; ?>
+			<nav class="pagina-sig wrap" aria-label="Seguir">
+				<a class="sig-prev" href="<?php echo esc_url( $fc_equipo ); ?>"><span>← Volver</span><b>El equipo</b></a>
+				<?php if ( $fc_ficha && 'publish' === $fc_ficha->post_status ) : ?>
+					<a class="sig-next" href="<?php echo esc_url( get_permalink( $fc_ficha ) ); ?>"><span>Siguiente →</span><b><?php echo esc_html( get_the_title( $fc_ficha ) ); ?></b></a>
+				<?php endif; ?>
+			</nav>
 
 			<section class="pagina-cta wrap" aria-label="Cotizar">
 				<div class="cta-in">
