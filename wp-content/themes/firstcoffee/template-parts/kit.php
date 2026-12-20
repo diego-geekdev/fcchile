@@ -31,6 +31,9 @@ $fc_lbl    = function ( $slot, $defecto ) use ( $fc_piezas ) {
 				<?php endif; ?>
 				<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
 					<a class="btn magnet" href="<?php echo esc_url( fct_pagina_url( 'ficha' ) ); ?>" data-cursor="Ver">Ver ficha técnica</a>
+					<?php if ( get_page_by_path( 'por-dentro' ) ) : ?>
+						<a class="btn ghost" href="<?php echo esc_url( fct_pagina_url( 'por-dentro' ) ); ?>" data-cursor="Ver">Verlo por dentro, en fotos</a>
+					<?php endif; ?>
 					<span class="kit-hint" id="kitHint">Baja para verlo desarmado</span>
 				</div>
 			</div>

@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FCT_VERSION', '2.1.0' );
+define( 'FCT_VERSION', '2.2.0' );
 
 add_action(
 	'after_setup_theme',
@@ -44,6 +44,7 @@ function fct_menu() {
 	$out[] = array( home_url( '/' ), 'Máquinas', is_front_page() );
 	$paginas = array(
 		'la-empresa' => 'La empresa',
+		'por-dentro' => 'Por dentro',
 		'ficha'      => 'Ficha y rentabilidad',
 		'manual'     => 'Manual',
 		'servicio'   => 'Servicio',
@@ -61,12 +62,12 @@ function fct_menu() {
 
 /**
  * Página anterior y siguiente en el recorrido del sitio:
- * La empresa → Ficha → Manual → Servicio → Brochures → Calle → Eventos → Negocios.
+ * La empresa → Por dentro → Ficha → Manual → Servicio → Brochures → Calle → Eventos → Negocios.
  *
  * @return array{prev: array|null, next: array|null} cada uno [url, título]
  */
 function fct_paginas_vecinas( $id ) {
-	$orden = array( 'la-empresa', 'ficha', 'manual', 'servicio', 'brochures', 'brochures/calle', 'brochures/eventos', 'brochures/negocios' );
+	$orden = array( 'la-empresa', 'por-dentro', 'ficha', 'manual', 'servicio', 'brochures', 'brochures/calle', 'brochures/eventos', 'brochures/negocios' );
 	$lista = array();
 	foreach ( $orden as $slug ) {
 		$pg = get_page_by_path( $slug );

@@ -55,7 +55,7 @@
 
   /* Aparición al bajar */
   const bloques = cuerpo ? [...cuerpo.children].filter(el => el.tagName !== 'SCRIPT') : [];
-  const extras = $$('.pagina-sig, .pagina-cta');
+  const extras = $$('.pagina-sig, .pagina-cta, .pd-mapa');
   const animar = [...bloques, ...extras];
   if (!RM && 'IntersectionObserver' in window) {
     animar.forEach(el => { if (el.getBoundingClientRect().top > innerHeight * .92) el.classList.add('pv'); });
@@ -104,15 +104,41 @@
   });
 
   /* Brillo que sigue al mouse en las tarjetas */
-  $$('.fc-tarjeta, .pagina-sig a, .fc-aviso').forEach(c => c.addEventListener('pointermove', e => {
+  $$('.fc-tarjeta, .pagina-sig a, .fc-aviso, .pd-mapa-it').forEach(c => c.addEventListener('pointermove', e => {
     const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }));
+
+
+  /* «Por dentro»: fotos ampliables, con flechas, teclado y gesto */
+  const lb = $('#pdLb');
+  if (lb && typeof lb.showModal === 'function') {
+    const zooms = $$('.pd-zoom'), lbImg = $('img', lb), lbCap = $('figcaption', lb), lbCont = $('.pd-lb-cont', lb);
+    let grupo = [], idx = 0, x0 = null;
+    const mostrar = i => {
+      idx = (i + grupo.length) % grupo.length; const a = grupo[idx];
+      lbImg.src = a.href; lbImg.alt = a.dataset.alt || ''; lbCap.textContent = a.dataset.alt || '';
+      lbCont.textContent = grupo.length > 1 ? (idx + 1) + ' / ' + grupo.length : '';
+      lb.classList.toggle('solo', grupo.length < 2);
+    };
+    zooms.forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); grupo = zooms.filter(z => z.dataset.galeria === a.dataset.galeria);
+      mostrar(grupo.indexOf(a)); lb.showModal(); if (lenis) lenis.stop();
+    }));
+    lb.addEventListener('close', () => { if (lenis) lenis.start(); });
+    $('.pd-lb-x', lb).addEventListener('click', () => lb.close());
+    $('.pd-lb-prev', lb).addEventListener('click', () => mostrar(idx - 1));
+    $('.pd-lb-next', lb).addEventListener('click', () => mostrar(idx + 1));
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') lb.close(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mostrar(idx - 1); if (e.key === 'ArrowRight') mostrar(idx + 1); });
+    lb.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => { if (x0 === null || grupo.length < 2) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
 
   /* Calculadora: resalta el resultado cuando cambia */
   $$('.fc-calc [data-o]').forEach(o => new MutationObserver(() => { o.classList.remove('bump'); void o.offsetWidth; o.classList.add('bump'); }).observe(o, { childList: true, characterData: true, subtree: true }));
 
   /* Cuadro por cuadro: progreso de lectura, cabecera, pasos e índice activo */
-  const nav = $('#nav'), prog = $('#progress span'), pasos = $$('.fc-pasos'), deco = $('.pagina-deco');
+  const nav = $('#nav'), prog = $('#progress span'), pasos = $$('.fc-pasos'), deco = $('.pagina-deco'), fotos = RM ? [] : $$('.pd-foto img');
   let lastY = scrollY;
   function frame(t) {
     if (lenis) lenis.raf(t);
@@ -126,6 +152,7 @@
       ol.style.setProperty('--fill', p.toFixed(3));
       [...ol.children].forEach(li => { const lr = li.getBoundingClientRect(); li.classList.toggle('on', lr.top < vh * .62); });
     });
+    fotos.forEach(im => { const r = im.parentElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = (r.top + r.height / 2 - vh / 2) / vh; im.style.setProperty('--py', (p * -28).toFixed(1) + 'px'); });
     if (tocLinks.length) {
       let act = tocLinks[0][1];
       tocLinks.forEach(([h, a]) => { if (h.getBoundingClientRect().top < vh * .35) act = a; });
