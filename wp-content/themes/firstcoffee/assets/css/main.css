@@ -813,3 +813,52 @@ html.anim.ready .pagina-bajada{animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) bot
 }
 @media (prefers-reduced-motion:reduce){.pd-foto img{transform:none}.pd-pieza.pv .pd-zoom,.pd-pieza.pv .pd-num,.pd-pieza.pv .pd-specs li,.pd-mapa-it{clip-path:none;opacity:1;transform:none}}
 @media print{.pd-lb,.pd-lupa,.pd-mapa{display:none!important}.pd-pieza{break-inside:avoid}.pd-zoom{clip-path:none!important}}
+
+/* === v3.0: inicio único y claro (Kit Profesional First Coffee) === */
+.hero-datos{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;font-size:15px;color:var(--muted)}
+.hero-datos span{display:inline-flex;align-items:center;gap:8px}
+.hero-datos span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--paint)}
+.hero-datos b{color:var(--cream);font-weight:700}
+
+.kit2-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;counter-reset:none}
+.kit2-it{display:flex;flex-direction:column;gap:10px}
+.kit2-foto{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:linear-gradient(#ecE9e4,#cdc8c0);border:1px solid var(--line)}
+.kit2-foto img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.kit2-it:hover .kit2-foto img{transform:scale(1.04)}
+.kit2-foto.icono{display:grid;place-items:center}
+.kit2-foto.icono svg{width:46%;height:auto;fill:none;stroke:#1b1b1b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.kit2-n{position:absolute;top:10px;left:12px;font-weight:900;font-size:22px;color:var(--paint-ink);background:var(--paint);border-radius:999px;padding:2px 10px;letter-spacing:-.02em}
+.kit2-it h3{margin:6px 0 0;font-size:19px;line-height:1.15;font-weight:800}
+.kit2-it p{margin:0;font-size:15px;color:var(--muted);line-height:1.45}
+.kit2-acc{margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--asphalt-2)}
+.kit2-acc-head h3{margin:0 0 6px;font-size:22px;font-weight:800}
+.kit2-acc-head p{margin:0;color:var(--muted);font-size:15px}
+.kit2-acc-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.kit2-acc-lista li{display:flex;gap:12px;align-items:center}
+.kit2-acc-lista img{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:0 0 auto;border:1px solid var(--line)}
+.kit2-acc-lista b{display:block;font-size:15px}
+.kit2-acc-lista span{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.kit2-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.precio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(28px,5vw,64px);border-radius:24px;border:1px solid color-mix(in srgb,var(--paint) 45%,transparent);background:radial-gradient(120% 140% at 0% 0%,color-mix(in srgb,var(--paint) 16%,transparent),transparent 55%),var(--asphalt-2)}
+.precio-cifra{margin:14px 0 0;white-space:nowrap;font-weight:900;font-size:clamp(52px,6.2vw,96px);line-height:.9;letter-spacing:-.04em;color:var(--cream)}
+.precio-cifra span{color:var(--paint);font-size:.55em;vertical-align:.55em;margin-right:4px}
+.precio-sub{margin:10px 0 0;color:var(--muted);font-size:17px}
+.precio-datos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.precio-datos li{display:flex;flex-direction:column;gap:2px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(8,8,8,.5)}
+.precio-datos b{font-size:17px}
+.precio-datos span{color:var(--muted);font-size:15px}
+.precio-ctas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+
+@media (max-width:1100px){.kit2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){
+  .kit2-acc{grid-template-columns:1fr}
+  .kit2-acc-lista{grid-template-columns:1fr}
+  .precio{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .kit2-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .kit2-it h3{font-size:16px}
+  .kit2-it p{font-size:14px}
+}
+.kit2-it.rv.in{transition-delay:calc(var(--d,0)*80ms)}

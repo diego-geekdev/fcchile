@@ -23,7 +23,7 @@ $fc_cifras = array(
 			<p class="lead">Vendiendo un estanque al día (<?php echo esc_html( fc_num( $fc_vasos ) ); ?> vasos a $<?php echo esc_html( fc_num( fc_opt_num( 'precio_vaso' ) ) ); ?>) con <?php echo esc_html( fc_num( fc_opt_num( 'margen' ) ) ); ?>% de margen, el equipo se paga en unas <strong><?php echo esc_html( fc_num( $fc_e['dias'], 1 ) ); ?> jornadas</strong>: cerca de <?php echo esc_html( fc_num( round( $fc_e['semanas'] ) ) ); ?> semanas de trabajo.</p>
 			<div class="renta-ctas">
 				<a class="btn" href="<?php echo esc_url( fct_pagina_url( 'ficha', '#escenarios' ) ); ?>">Ver escenarios</a>
-				<a class="btn ghost" href="#cotizar">Cotizar mi equipo</a>
+				<a class="btn ghost" href="#cotizar">Reservar mi kit</a>
 			</div>
 		</div>
 		<div class="stats renta-stats" style="--n:4">

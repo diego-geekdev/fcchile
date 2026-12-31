@@ -1,59 +1,74 @@
 <?php
 /**
- * «El kit»: ilustración que se desarma con el scroll y fichas de cada pieza (First Coffee → Piezas del kit).
+ * «Qué incluye el kit»: las piezas del kit completo, una por tarjeta, y los accesorios aparte.
+ * Fotos en assets/img/equipo/. Las piezas sin foto usan un dibujo de línea.
+ * Para cambiar una foto, reemplaza el archivo con el mismo nombre.
  */
-$fc_piezas = fct_piezas();
-$fc_orden  = array( 'mochila', 'termo', 'piezas' );
-$fc_lbl    = function ( $slot, $defecto ) use ( $fc_piezas ) {
-	return isset( $fc_piezas[ $slot ] ) ? $fc_piezas[ $slot ]['label'] : $defecto;
+$fc_incluye = array(
+	array( 'Estanque de acero inoxidable', 'Capacidad de 10 litros.', 'barril', '' ),
+	array( 'Sistema de dispensación', 'Válvulas, conexiones y mangueras de tipo hidráulico.', 'grifo-mano', '' ),
+	array( 'Mochila ergonómica', 'Para facilitar el transporte y la operación.', 'mochila', '' ),
+	array( 'Percoladora', 'Para la preparación del café.', '', 'percoladora' ),
+	array( 'Moledor de café', '', '', 'moledor' ),
+);
+$fc_accesorios = array(
+	array( 'Dispensador de vasos', 'Va al costado de la mochila y suelta un vaso a la vez.', 'dispensador' ),
+	array( 'Delantal', 'Tres bolsillos para tener a mano lo de cada venta.', 'delantal' ),
+	array( 'Funda para POS', 'Para cobrar con tarjeta en la calle.', 'pos' ),
+);
+$fc_iconos = array(
+	'percoladora' => '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M38 30h44l-4 14H42z"/><path d="M42 44h36v46a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8z"/><path d="M78 56h8a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8h-8"/><path d="M52 22c0-6 6-6 6-12M64 22c0-6 6-6 6-12"/><path d="M34 104h52"/></svg>',
+	'moledor'     => '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M40 52h40v44a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6z"/><path d="M44 52l6-18h20l6 18"/><path d="M60 34V22"/><path d="M60 22h22"/><circle cx="86" cy="22" r="5"/><path d="M50 72h20M50 84h20"/></svg>',
+);
+$fc_img_equipo = function ( $nombre ) {
+	return fct_img( 'equipo/' . $nombre . '.jpg' );
 };
+$fc_dentro = get_page_by_path( 'por-dentro' );
 ?>
-<section class="kit" id="kit">
-	<div class="kit-sticky">
-		<div class="wrap kit-grid">
-			<div class="kit-copy">
-				<span class="eyebrow">El equipo</span>
-				<h2>Todo lo que va en tu espalda.</h2>
-				<p class="lead"><?php echo esc_html( fct_opt( 'kit_bajada' ) ); ?></p>
-				<?php if ( $fc_piezas ) : ?>
-					<div class="chips" role="group" aria-label="Ver un componente">
-						<?php foreach ( $fc_orden as $fc_s ) : ?>
-							<?php if ( isset( $fc_piezas[ $fc_s ] ) ) : ?>
-								<button class="chip" type="button" data-piece="<?php echo esc_attr( $fc_s ); ?>" aria-pressed="false"><?php echo esc_html( $fc_piezas[ $fc_s ]['t'] ); ?></button>
-							<?php endif; ?>
-						<?php endforeach; ?>
-					</div>
-					<div class="detail" id="detail" aria-live="polite">
-						<h4 id="dTitle">Toca un componente para ver su detalle</h4>
-						<p id="dText">Cada componente tiene su ficha. Toca un punto de la ilustración o un botón.</p>
-						<ul id="dSpecs" hidden></ul>
-					</div>
-				<?php endif; ?>
-				<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-					<a class="btn magnet" href="<?php echo esc_url( fct_pagina_url( 'ficha' ) ); ?>" data-cursor="Ver">Ver ficha técnica</a>
-					<?php if ( get_page_by_path( 'por-dentro' ) ) : ?>
-						<a class="btn ghost" href="<?php echo esc_url( fct_pagina_url( 'por-dentro' ) ); ?>" data-cursor="Ver">Verlo por dentro, en fotos</a>
+<section class="sec wrap kit2" id="kit">
+	<div class="sec-head rv">
+		<span class="eyebrow">Qué incluye</span>
+		<h2>El kit completo.</h2>
+		<p class="lead"><?php echo esc_html( fct_opt( 'kit_bajada', 'Cada equipo es ensamblado por nosotros, buscando entregar una solución robusta, funcional y práctica para el trabajo diario.' ) ); ?></p>
+	</div>
+
+	<ol class="kit2-grid" aria-label="Piezas del kit completo">
+		<?php foreach ( $fc_incluye as $fc_n => $fc_p ) : ?>
+			<li class="kit2-it rv" style="--d:<?php echo (int) $fc_n; ?>">
+				<div class="kit2-foto<?php echo $fc_p[2] ? '' : ' icono'; ?>">
+					<?php if ( $fc_p[2] ) : ?>
+						<img src="<?php echo esc_url( $fc_img_equipo( $fc_p[2] ) ); ?>" alt="<?php echo esc_attr( $fc_p[0] ); ?>" width="1200" height="1500" loading="lazy" decoding="async">
+					<?php else : ?>
+						<?php echo $fc_iconos[ $fc_p[3] ]; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG fijo del tema. ?>
 					<?php endif; ?>
-					<span class="kit-hint" id="kitHint">Baja para verlo desarmado</span>
+					<span class="kit2-n" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $fc_n + 1 ) ); ?></span>
 				</div>
-			</div>
-			<div class="stage" id="stage">
-				<div class="piece p-termo" data-piece="termo">
-					<svg viewBox="0 0 120 240" aria-hidden="true"><rect x="35" y="12" width="50" height="34" rx="9" class="f-steel2"/><rect x="25" y="40" width="70" height="186" rx="18" class="f-steel"/><rect x="25" y="92" width="70" height="18" class="f-paint"/><rect x="40" y="56" width="8" height="150" rx="4" fill="#ffffff" opacity=".35"/><rect x="4" y="176" width="24" height="13" rx="4" class="f-steel2"/><rect x="7" y="189" width="9" height="16" rx="3" class="f-steel2"/></svg>
-					<?php if ( isset( $fc_piezas['termo'] ) ) : ?><button class="hot" type="button" data-piece="termo" aria-label="Ver detalle: <?php echo esc_attr( $fc_piezas['termo']['t'] ); ?>"></button><?php endif; ?>
-					<span class="plabel"><?php echo esc_html( $fc_lbl( 'termo', 'Estanque 10 L' ) ); ?></span>
-				</div>
-				<div class="piece p-pack" data-piece="mochila">
-					<svg viewBox="0 0 200 260" aria-hidden="true"><path d="M60 34c0-20 80-20 80 0" class="s-line" stroke-width="8"/><rect x="30" y="38" width="140" height="210" rx="30" class="f-pack"/><rect x="40" y="38" width="120" height="78" rx="24" class="f-pack2"/><rect x="52" y="160" width="96" height="72" rx="16" class="f-pack2"/><path d="M62 186h76" class="s-line"/><circle cx="100" cy="116" r="28" class="s-slot"/><rect x="18" y="80" width="14" height="120" rx="7" class="f-pack2"/><rect x="168" y="80" width="14" height="120" rx="7" class="f-pack2"/></svg>
-					<?php if ( isset( $fc_piezas['mochila'] ) ) : ?><button class="hot" type="button" data-piece="mochila" aria-label="Ver detalle: <?php echo esc_attr( $fc_piezas['mochila']['t'] ); ?>"></button><?php endif; ?>
-					<span class="plabel"><?php echo esc_html( $fc_lbl( 'mochila', 'Mochila térmica' ) ); ?></span>
-				</div>
-				<div class="piece p-piezas" data-piece="piezas">
-					<svg viewBox="0 0 160 150" aria-hidden="true"><path d="M20 40h50l-7 90H27z" class="f-cream"/><path d="M28 30h50l-7 90H35z" class="f-cream" opacity=".75"/><rect x="16" y="32" width="58" height="10" rx="5" class="f-paint"/><ellipse cx="118" cy="56" rx="30" ry="9" class="f-steel"/><rect x="88" y="56" width="60" height="10" class="f-steel2"/><path d="M96 96c22-14 44 14 22 26s-30 16-6 22" fill="none" stroke="var(--steel)" stroke-width="7" stroke-linecap="round"/></svg>
-					<?php if ( isset( $fc_piezas['piezas'] ) ) : ?><button class="hot" type="button" data-piece="piezas" aria-label="Ver detalle: <?php echo esc_attr( $fc_piezas['piezas']['t'] ); ?>"></button><?php endif; ?>
-					<span class="plabel"><?php echo esc_html( $fc_lbl( 'piezas', 'Grifo y bomba' ) ); ?></span>
-				</div>
-			</div>
+				<h3><?php echo esc_html( $fc_p[0] ); ?></h3>
+				<?php if ( $fc_p[1] ) : ?><p><?php echo esc_html( $fc_p[1] ); ?></p><?php endif; ?>
+			</li>
+		<?php endforeach; ?>
+	</ol>
+
+	<div class="kit2-acc rv">
+		<div class="kit2-acc-head">
+			<h3>Accesorios</h3>
+			<p>No vienen en el kit completo. Pregúntanos por ellos al reservar.</p>
 		</div>
+		<ul class="kit2-acc-lista">
+			<?php foreach ( $fc_accesorios as $fc_a ) : ?>
+				<li>
+					<img src="<?php echo esc_url( $fc_img_equipo( $fc_a[2] ) ); ?>" alt="" width="1200" height="1500" loading="lazy" decoding="async">
+					<div><b><?php echo esc_html( $fc_a[0] ); ?></b><span><?php echo esc_html( $fc_a[1] ); ?></span></div>
+				</li>
+			<?php endforeach; ?>
+		</ul>
+	</div>
+
+	<div class="kit2-ctas rv">
+		<?php if ( $fc_dentro && 'publish' === $fc_dentro->post_status ) : ?>
+			<a class="btn ghost" href="<?php echo esc_url( get_permalink( $fc_dentro ) ); ?>">Ver el equipo en fotos</a>
+		<?php endif; ?>
+		<a class="btn ghost" href="<?php echo esc_url( fct_pagina_url( 'ficha' ) ); ?>">Ficha técnica</a>
+		<a class="btn" href="#precio">Ver precio</a>
 	</div>
 </section>

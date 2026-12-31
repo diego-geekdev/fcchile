@@ -11,8 +11,8 @@ get_header();
 $fc_piezas = array(
 	array(
 		'id'    => 'mochila',
-		't'     => 'La mochila',
-		'd'     => 'Es la casa del barril. Va acolchada por dentro, tiene una ventana transparente al frente y se abre por el costado con cierre, así que metes o sacas el barril sin desarmar nada. Atrás tiene espaldar con malla, correas regulables y cinturón a la cadera para repartir el peso.',
+		't'     => 'La mochila ergonómica',
+		'd'     => 'Es la casa del estanque. Va acolchada por dentro, tiene una ventana transparente al frente y se abre por el costado con cierre, así que metes o sacas el estanque sin desarmar nada. Atrás tiene espaldar con malla, correas regulables y cinturón a la cadera para repartir el peso.',
 		's'     => array( 'Apertura lateral con cierre', 'Espaldar acolchado con malla', 'Correas y cinturón regulables', 'Tiras de velcro a los costados para el dispensador' ),
 		'img'   => array( 'mochila', 1200, 1500, 'Mochila First Coffee vista de lado, con su ventana transparente y las tiras de velcro' ),
 		'mini'  => array(
@@ -22,21 +22,21 @@ $fc_piezas = array(
 	),
 	array(
 		'id'    => 'barril',
-		't'     => 'El barril',
-		'd'     => 'Aquí va el café. Es un barril de acero inoxidable de 9 litros, tipo keg: tapa con cierre de palanca y válvula para liberar la presión, asas de goma arriba y base protectora abajo. La salida va soldada en la parte baja y ahí se enrosca la manguera.',
-		's'     => array( 'Acero inoxidable', '9 litros', 'Tapa con cierre de palanca y válvula', 'Salida soldada con rosca' ),
-		'img'   => array( 'barril', 1200, 1500, 'Barril de acero inoxidable de 9 litros con la manguera conectada abajo' ),
+		't'     => 'El estanque',
+		'd'     => 'Aquí va el café. Es un estanque de acero inoxidable de 10 litros: tapa con cierre de palanca y válvula para liberar la presión, asas de goma arriba y base protectora abajo. La salida va soldada en la parte baja y ahí se enrosca la manguera.',
+		's'     => array( 'Acero inoxidable', '10 litros', 'Tapa con cierre de palanca y válvula', 'Salida soldada con rosca' ),
+		'img'   => array( 'barril', 1200, 1500, 'Estanque de acero inoxidable de 10 litros con la manguera conectada abajo' ),
 		'mini'  => array(
-			array( 'barril-tapa', 'Tapa del barril vista desde arriba, con su cierre de palanca' ),
-			array( 'barril-conexion', 'Unión soldada entre el barril y la manguera' ),
+			array( 'barril-tapa', 'Tapa del estanque vista desde arriba, con su cierre de palanca' ),
+			array( 'barril-conexion', 'Unión soldada entre el estanque y la manguera' ),
 		),
 	),
 	array(
 		'id'    => 'grifo',
-		't'     => 'Manguera y grifo',
-		'd'     => 'Del barril sale una manguera forrada con aislante que llega hasta tu mano. En la punta tiene un grifo de palanca con pico de acero: aprietas, sirves y sueltas. Así atiendes con una mano y con la otra pasas el vaso.',
+		't'     => 'Sistema de dispensación',
+		'd'     => 'Del estanque sale una manguera forrada con aislante que llega hasta tu mano. En la punta tiene un grifo de palanca con pico de acero: aprietas, sirves y sueltas. Así atiendes con una mano y con la otra pasas el vaso.',
 		's'     => array( 'Manguera forrada con aislante y funda', 'Abrazadera metálica en la unión', 'Grifo de palanca', 'Pico de acero inoxidable' ),
-		'img'   => array( 'grifo', 1200, 900, 'Manguera forrada que va del barril al grifo, sostenida en la mano' ),
+		'img'   => array( 'grifo', 1200, 900, 'Manguera forrada que va del estanque al grifo, sostenida en la mano' ),
 		'mini'  => array(
 			array( 'grifo-mano', 'Grifo de palanca con pico de acero' ),
 			array( 'grifo-detalle', 'Detalle de la abrazadera y el forro de la manguera' ),

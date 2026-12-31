@@ -16,15 +16,23 @@ $fc_letras = array( 'FIRST', 'COFFEE' );
 		<div class="foot-top">
 			<div class="foot-brand">
 				<img class="foot-logo" src="<?php echo esc_url( fct_img( 'first-coffee-logo-blanco.png' ) ); ?>" alt="First Coffee" width="548" height="458" loading="lazy">
-				<p>Dispensador portátil de café caliente.<br>Ingeniería chilena.</p>
+				<p>Kit profesional para vender café.<br>Ensamblado en Chile.</p>
 			</div>
 			<nav class="foot-cols" aria-label="Pie de página">
-				<div><h4>Sitio</h4>
-					<?php foreach ( fct_menu() as $fc_it ) : ?>
+				<div><h4>El kit</h4>
+					<?php foreach ( fct_secciones_inicio() as $fc_a => $fc_t ) : ?>
+						<a href="<?php echo esc_url( $fc_home . '#' . $fc_a ); ?>"><?php echo esc_html( $fc_t ); ?></a>
+					<?php endforeach; ?>
+					<a href="<?php echo esc_url( $fc_home . '#cotizar' ); ?>">Reservar</a>
+				</div>
+				<?php $fc_info = fct_paginas_info(); ?>
+				<?php if ( $fc_info ) : ?>
+				<div><h4>Más información</h4>
+					<?php foreach ( $fc_info as $fc_it ) : ?>
 						<a href="<?php echo esc_url( $fc_it[0] ); ?>"><?php echo esc_html( $fc_it[1] ); ?></a>
 					<?php endforeach; ?>
-					<a href="<?php echo esc_url( $fc_home . '#cotizar' ); ?>">Cotizar</a>
 				</div>
+				<?php endif; ?>
 				<?php if ( $fc_ig || $fc_tt ) : ?>
 				<div><h4>Redes</h4>
 					<?php if ( $fc_ig ) : ?><a href="<?php echo esc_url( $fc_ig ); ?>" target="_blank" rel="noopener">Instagram ↗</a><?php endif; ?>
@@ -74,7 +82,7 @@ $fc_letras = array( 'FIRST', 'COFFEE' );
 
 <?php if ( is_front_page() ) : ?>
 <div id="mbar">
-	<a class="btn" href="#cotizar">Cotizar mi kit</a>
+	<a class="btn" href="#cotizar">Reservar mi kit</a>
 	<a class="wa-m" href="<?php echo esc_url( $fc_wa ); ?>" <?php echo '#cotizar' === $fc_wa ? '' : 'target="_blank" rel="noopener"'; ?> aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#062210" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20Z"/></svg></a>
 </div>
 

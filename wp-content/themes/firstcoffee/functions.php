@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FCT_VERSION', '2.2.0' );
+define( 'FCT_VERSION', '3.0.0' );
 
 add_action(
 	'after_setup_theme',
@@ -41,19 +41,41 @@ function fct_menu() {
 		}
 		return $out;
 	}
-	$out[] = array( home_url( '/' ), 'Inicio', is_front_page() || is_page( 'por-dentro' ) ); // «Por dentro» es parte de «El equipo», en el inicio.
-	$paginas = array(
+	// Menú por defecto: el inicio es una sola página ordenada; cada ítem baja a su sección.
+	$base  = is_front_page() ? '' : home_url( '/' );
+	$out[] = array( is_front_page() ? '#top' : home_url( '/' ), 'Inicio', false );
+	foreach ( fct_secciones_inicio() as $ancla => $texto ) {
+		$out[] = array( $base . '#' . $ancla, $texto, false );
+	}
+	return $out;
+}
+
+/** Secciones del inicio que van en el menú, en orden: ancla => texto. */
+function fct_secciones_inicio() {
+	return array(
+		'kit'          => 'El kit',
+		'como'         => 'Cómo funciona',
+		'precio'       => 'Precio',
+		'rentabilidad' => 'Rentabilidad',
+		'faq'          => 'Preguntas',
+	);
+}
+
+/** Páginas con información ampliada (van en el pie de página, no en el menú). */
+function fct_paginas_info() {
+	$out  = array();
+	$info = array(
+		'por-dentro' => 'El equipo en fotos',
+		'ficha'      => 'Ficha técnica',
+		'manual'     => 'Manual de uso',
+		'servicio'   => 'Servicio y repuestos',
 		'la-empresa' => 'La empresa',
-		'ficha'      => 'Ficha y rentabilidad',
-		'manual'     => 'Manual',
-		'servicio'   => 'Servicio',
 		'brochures'  => 'Brochures',
 	);
-	foreach ( $paginas as $slug => $texto ) {
+	foreach ( $info as $slug => $texto ) {
 		$pg = get_page_by_path( $slug );
 		if ( $pg && 'publish' === $pg->post_status ) {
-			$activo = is_page( $pg->ID ) || ( is_page() && in_array( $pg->ID, get_post_ancestors( get_queried_object_id() ), true ) );
-			$out[]  = array( get_permalink( $pg ), $texto, $activo );
+			$out[] = array( get_permalink( $pg ), $texto );
 		}
 	}
 	return $out;

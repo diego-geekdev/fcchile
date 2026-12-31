@@ -169,7 +169,7 @@ function fc_cargar_contenido_ejemplo() {
 		array( '¿Cuánto tiempo mantiene el café caliente?', 'Lo estamos validando. La meta de diseño es servir sobre 70 °C durante 2 horas; publicaremos el resultado de las pruebas.' ),
 		array( '¿Alcanza para un evento?', 'Una carga rinde unos 35 vasos y una segunda carga cubre un evento de unas 70 personas. Con un segundo estanque listo, el cambio toma un minuto.' ),
 		array( '¿Qué permisos necesito para vender?', 'Vender café requiere autorización sanitaria y, en la vía pública, el permiso municipal de tu comuna. Te orientamos al momento de la compra.' ),
-		array( '¿Qué incluye y cómo lo compro?', 'Estanque de 10 L, mochila térmica, bomba de pie, manguera y grifo, demostración de uso, manual y soporte por WhatsApp. Escríbenos o completa el cotizador y te enviamos precio, plazo de entrega y forma de compra.' ),
+		array( '¿Qué incluye y cómo lo compro?', 'El kit completo incluye estanque de acero inoxidable de 10 litros, sistema de dispensación con válvulas, conexiones y mangueras de tipo hidráulico, mochila ergonómica, percoladora y moledor de café. Para reservar tu equipo pedimos un abono del 50%: completa el formulario o escríbenos por WhatsApp.' ),
 	);
 	foreach ( $faq as $i => $f ) {
 		$crear( 'fc_faq', $f[0], $f[1], $i + 1 );
@@ -367,7 +367,7 @@ function fc_contenido_paginas() {
 <h2>Cómo se usa en un evento</h2>
 <ol class="fc-pasos"><li><strong>Carga:</strong> llenas el estanque en la cocina y lo llevas listo.</li><li><strong>En movimiento:</strong> quien sirve camina entre los invitados con la mochila.</li><li><strong>Presión:</strong> unos golpes de bomba mantienen el flujo.</li><li><strong>Recarga:</strong> con un segundo estanque cargado, el cambio toma un minuto.</li></ol>
 <h2>Los números</h2>
-<div class="fc-cifras"><div><b>~35</b><span>vasos por carga</span></div><div><b>~70</b><span>vasos con dos cargas</span></div><div><b>$249.000</b><span>venta en un evento de 100 vasos</span></div><div><b>3,7</b><span>eventos para pagar el equipo</span></div></div>
+<div class="fc-cifras"><div><b>~35</b><span>vasos por carga</span></div><div><b>~70</b><span>vasos con dos cargas</span></div><div><b>$249.000</b><span>venta en un evento de 100 vasos</span></div><div><b>5</b><span>eventos para pagar el equipo</span></div></div>
 [fc_escenarios]
 <h2>Qué incluye</h2>
 <ul class="fc-lista"><li>Estanque de acero inoxidable de 10 L.</li><li>Mochila térmica aislada.</li><li>Bomba de pie, manguera de servicio y grifo de palanca.</li><li>Manual de operación y demostración de uso.</li><li>Soporte por WhatsApp y repuestos originales.</li></ul>
@@ -382,7 +382,7 @@ function fc_contenido_paginas() {
 <h2>Cómo se usa</h2>
 <ol class="fc-pasos"><li><strong>Prepara</strong> el café como siempre.</li><li><strong>Carga</strong> el estanque de 10 L.</li><li><strong>Sirve</strong> en la sala de reuniones, la recepción, los turnos o el punto de venta.</li><li><strong>Limpia</strong> al terminar y queda listo para el día siguiente.</li></ol>
 <h2>Los números</h2>
-<div class="fc-cifras"><div><b>~35</b><span>vasos por carga, una mañana de oficina</span></div><div><b>0</b><span>consumo eléctrico</span></div><div><b>18,4</b><span>días para pagarse con 20 vasos diarios</span></div><div><b>$657.360</b><span>margen al mes con 20 vasos (22 días)</span></div></div>
+<div class="fc-cifras"><div><b>~35</b><span>vasos por carga, una mañana de oficina</span></div><div><b>0</b><span>consumo eléctrico</span></div><div><b>25,1</b><span>días para pagarse con 20 vasos diarios</span></div><div><b>$657.360</b><span>margen al mes con 20 vasos (22 días)</span></div></div>
 [fc_escenarios]
 <h2>Qué incluye</h2>
 <ul class="fc-lista"><li>Estanque de acero inoxidable de 10 L.</li><li>Mochila térmica aislada.</li><li>Bomba de pie, manguera y grifo de palanca.</li><li>Manual de operación y demostración de uso.</li><li>Soporte por WhatsApp y repuestos originales.</li></ul>

@@ -10,13 +10,13 @@ if ( ! $fc_kits || ! $fc_usos ) {
 	return; // Sin el plugin no hay dónde guardar la cotización.
 }
 $fc_plazo = fct_opt( 'plazo_respuesta', 'a la brevedad' );
-$fc_wa    = fct_whatsapp( 'Hola, quiero cotizar un equipo First Coffee' );
+$fc_wa    = fct_whatsapp( 'Hola, quiero reservar un Kit Profesional First Coffee' );
 ?>
 <section class="sec wrap" id="cotizar">
 	<div class="sec-head rv">
-		<span class="eyebrow">Cotiza</span>
-		<h2>Parte con tu equipo<br>First Coffee.</h2>
-		<p class="lead">Cuéntanos dónde piensas vender y te enviamos precio, plazo de entrega y forma de compra. Te toma menos de un minuto.</p>
+		<span class="eyebrow">Reserva</span>
+		<h2>Reserva tu kit<br>First Coffee.</h2>
+		<p class="lead">Déjanos tus datos y te contactamos para coordinar el abono y la entrega. Te toma menos de un minuto.</p>
 		<?php if ( '#cotizar' !== $fc_wa ) : ?>
 			<p class="cot-alt">¿Prefieres conversar? <a href="<?php echo esc_url( $fc_wa ); ?>" target="_blank" rel="noopener">Escríbenos por WhatsApp ↗</a></p>
 		<?php endif; ?>

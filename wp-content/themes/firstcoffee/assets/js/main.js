@@ -77,7 +77,7 @@
       const idx=Math.min(NP-1,Math.floor(p*NP*1.00001));const s=String(idx+1).padStart(2,'0');if(hCount.textContent!==s)hCount.textContent=s;
       panels.forEach((pn,i)=>pn.classList.toggle('active',i===idx));}
     /* kit (escritorio) */
-    if(!mob&&!RM&&!selPiece){const r=kit.getBoundingClientRect();const total=kit.offsetHeight-vh;const p=clamp(-r.top/total,0,1);
+    if(stage&&!mob&&!RM&&!selPiece){const r=kit.getBoundingClientRect();const total=kit.offsetHeight-vh;const p=clamp(-r.top/total,0,1);
       const a=ease(clamp((p-.08)/.32,0,1)),b=ease(clamp((p-.72)/.2,0,1));setPieces(a*(1-b));
       kitHint.textContent=p<.08?'Baja para verlo desarmado':(p<.72?'Toca un punto para ver la pieza':'Listo para salir a la calle')}
     /* cursor */

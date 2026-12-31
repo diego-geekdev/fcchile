@@ -2,7 +2,9 @@
 /**
  * Hero: título (la última palabra en dorado), bajada, botones y video o imagen principal.
  */
-$fc_titulo  = fct_opt( 'hero_titulo', 'Tu café caliente a la espalda, listo para servir.' );
+$fc_titulo  = fct_opt( 'hero_titulo', 'Kit Profesional First Coffee' );
+$fc_precio  = function_exists( 'fc_opt_num' ) ? fc_opt_num( 'precio_equipo' ) : 0;
+$fc_entrega = fct_opt( 'entrega_texto' );
 $fc_palabras = preg_split( '/\s+/u', trim( $fc_titulo ) );
 $fc_video   = (int) fct_opt( 'hero_video' );
 $fc_poster  = (int) fct_opt( 'hero_poster' );
@@ -22,10 +24,15 @@ $fc_poster_u = $fc_poster ? wp_get_attachment_image_url( $fc_poster, 'full' ) : 
 		<div class="hero-side">
 			<p class="lead"><?php echo esc_html( fct_opt( 'hero_bajada' ) ); ?></p>
 			<div class="hero-ctas">
-				<a class="btn magnet" href="#cotizar" data-cursor="Cotizar">Cotizar mi equipo</a>
-				<a class="btn ghost" href="<?php echo esc_url( fct_pagina_url( 'ficha' ) ); ?>">Ver ficha técnica</a>
+				<a class="btn magnet" href="#cotizar" data-cursor="Reservar">Reservar mi kit</a>
+				<a class="btn ghost" href="#kit">Ver qué incluye</a>
 			</div>
-			<span class="cue"><i></i>Sin enchufe, sin carro, sin local ↓</span>
+			<?php if ( $fc_precio || $fc_entrega ) : ?>
+				<p class="hero-datos">
+					<?php if ( $fc_precio ) : ?><span><b>$<?php echo esc_html( fc_num( $fc_precio ) ); ?></b> kit completo</span><?php endif; ?>
+					<?php if ( $fc_entrega ) : ?><span>Próxima entrega: <b><?php echo esc_html( $fc_entrega ); ?></b></span><?php endif; ?>
+				</p>
+			<?php endif; ?>
 		</div>
 	</div>
 	<div class="hero-media" id="heroMedia">
